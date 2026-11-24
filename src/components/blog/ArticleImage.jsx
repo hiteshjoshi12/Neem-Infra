@@ -174,7 +174,7 @@ export default function ArticleImage({
 
       {/* Semantic Captions, Photographer Credits & Verified Source */}
       {(activeCaption || credit || source) && (
-        <figcaption className="mt-3 px-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs text-brand-slate">
+        <figcaption className={`mt-3 px-1 flex flex-col sm:flex-row sm:items-center ${activeCaption ? 'sm:justify-between' : 'sm:justify-end'} gap-1.5 text-xs text-brand-slate`}>
           {activeCaption && (
             <span className="font-sans italic text-brand-slate leading-relaxed">
               {activeCaption}

@@ -100,6 +100,19 @@ export default function LocationEditor({ formData, updateField }) {
           value={formData.landmark}
           onChange={(e) => updateField('landmark', e.target.value)}
         />
+        <FormInput
+          label="Floating Card Location Tags (Comma-separated)"
+          placeholder="DLF Phase 2, Gurugram, Haryana"
+          value={Array.isArray(formData.cardGeoContext) ? formData.cardGeoContext.join(', ') : (formData.cardGeoContext || '')}
+          onChange={(e) => updateField('cardGeoContext', e.target.value)}
+        />
+        <FormInput
+          label="Bottom Local Context Tags (Comma-separated)"
+          placeholder="Luxury Real Estate, DLF Phase 2, Gurugram, Haryana"
+          value={Array.isArray(formData.bottomContext) ? formData.bottomContext.join(', ') : (formData.bottomContext || '')}
+          onChange={(e) => updateField('bottomContext', e.target.value)}
+          className="md:col-span-2"
+        />
       </div>
 
       <FormTextarea

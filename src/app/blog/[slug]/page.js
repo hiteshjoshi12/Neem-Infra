@@ -54,19 +54,19 @@ export default async function BlogPostPage({ params }) {
 
   const formattedPublishedDate = post.publishedAt
     ? new Date(post.publishedAt).toLocaleDateString('en-US', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-      })
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+    })
     : null;
 
   const formattedUpdatedDate =
     post.updatedAt && post.updatedAt !== post.publishedAt
       ? new Date(post.updatedAt).toLocaleDateString('en-US', {
-          month: 'long',
-          day: 'numeric',
-          year: 'numeric',
-        })
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      })
       : null;
 
   const breadcrumbItems = [
@@ -123,9 +123,9 @@ export default async function BlogPostPage({ params }) {
             )}
 
             {/* Direct Answer & Key Takeaways Component (Immediately after H1 / dek) */}
-            <DirectAnswerBox 
-              directAnswer={post.directAnswer} 
-              keyTakeaways={post.keyTakeaways} 
+            <DirectAnswerBox
+              directAnswer={post.directAnswer}
+              keyTakeaways={post.keyTakeaways}
             />
 
             {/* Parent Pillar Guide Callout for Child Articles */}
@@ -196,7 +196,7 @@ export default async function BlogPostPage({ params }) {
               <ArticleImage
                 src={post.featuredImage}
                 alt={post.featuredImageAlt || post.title}
-                caption={post.featuredImageCaption || post.featuredImageAlt}
+                caption={null}
                 credit={post.featuredImageCredit}
                 source={post.featuredImageSource || 'Saudagar Properties Archive'}
                 width={post.featuredImageWidth || 1600}
