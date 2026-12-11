@@ -182,19 +182,21 @@ export default function LiveArticlePreview({
         ========================================================== */}
         {formData.featuredImage ? (
           <figure className="my-6 rounded-2xl overflow-hidden border border-black/10 shadow-md bg-white">
-            <div className="relative aspect-video w-full bg-slate-100 overflow-hidden">
+            <div className="relative w-full bg-white overflow-hidden">
               <Image
                 src={formData.featuredImage}
                 alt={formData.featuredImageAlt || formData.title || 'Featured Image'}
-                fill
+                width={1600}
+                height={900}
                 unoptimized
-                className="object-cover object-center"
+                style={{ width: '100%', height: 'auto' }}
+                className="w-full h-auto block"
                 sizes="(max-width: 1024px) 100vw, 800px"
               />
             </div>
             {(formData.featuredImageCaption || formData.featuredImageCredit) && (
               <figcaption className="p-3 bg-white border-t border-slate-100 flex items-center justify-between text-[11px] text-[#64748B]">
-                <span>{formData.featuredImageCaption || formData.featuredImageAlt}</span>
+                <span>{formData.featuredImageCaption}</span>
                 {formData.featuredImageCredit && (
                   <span className="font-semibold text-brand-gold">Credit: {formData.featuredImageCredit}</span>
                 )}

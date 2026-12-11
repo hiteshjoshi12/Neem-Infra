@@ -290,21 +290,47 @@ export default function BlogCatalogInteractive({ initialData, allPosts = [], cat
                     <Link
                       key={post._id || post.slug}
                       href={`/blog/${post.slug}`}
-                      className="group p-5 sm:p-6 bg-white rounded-2xl border border-brand-navy/10 hover:border-brand-gold/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between flex-1 cursor-pointer"
+                      className="group p-4 sm:p-5 bg-white rounded-2xl border border-brand-navy/10 hover:border-brand-gold/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between flex-1 cursor-pointer"
                     >
                       <div>
-                        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-brand-gold mb-2">
+                        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-brand-gold mb-2.5">
                           <span>{post.category?.name || 'Market Report'}</span>
                           <span className="text-slate-400 font-mono">0{idx + 1}</span>
                         </div>
 
-                        <h4 className="font-serif font-bold text-base text-brand-navy group-hover:text-brand-gold transition-colors leading-snug line-clamp-2 mb-2">
-                          {post.title}
-                        </h4>
+                        <div className="flex items-start gap-3.5 mb-3">
+                          <div className="relative w-24 sm:w-28 aspect-[4/3] rounded-xl overflow-hidden bg-brand-obsidian border border-brand-navy/10 shrink-0 shadow-xs group-hover:border-brand-gold/40 transition-colors">
+                            <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
+                              <Image
+                                src={post.featuredImage || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"}
+                                alt=""
+                                fill
+                                unoptimized
+                                sizes="64px"
+                                className="object-cover blur-lg scale-125 brightness-75"
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <Image
+                              src={post.featuredImage || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"}
+                              alt={post.featuredImageAlt || post.title}
+                              fill
+                              unoptimized
+                              sizes="120px"
+                              className="object-contain object-center group-hover:scale-[1.03] transition-transform duration-500 relative z-10"
+                            />
+                          </div>
 
-                        <p className="text-xs text-brand-slate line-clamp-2 leading-relaxed mb-4">
-                          {post.excerpt}
-                        </p>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-serif font-bold text-sm sm:text-base text-brand-navy group-hover:text-brand-gold transition-colors leading-snug line-clamp-2 mb-1.5">
+                              {post.title}
+                            </h4>
+
+                            <p className="text-xs text-brand-slate line-clamp-2 leading-relaxed">
+                              {post.excerpt}
+                            </p>
+                          </div>
+                        </div>
                       </div>
 
                       <div className="pt-3 border-t border-brand-navy/10 flex items-center justify-between text-[11px] text-brand-muted">

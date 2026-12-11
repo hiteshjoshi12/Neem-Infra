@@ -64,7 +64,7 @@ export default function ArticleImage({
   // Clean and sanitize alt text
   const cleanAlt = (alt || caption || 'Saudagar Properties luxury real estate analysis').trim();
 
-  // Map aspect ratio string to CSS style or tailwind class
+  // Map aspect ratio string to CSS style or tailwind class for placeholder fallback
   const aspectClass = aspectRatio === '4/3' 
     ? 'aspect-[4/3]' 
     : aspectRatio === '1/1' 
@@ -72,25 +72,22 @@ export default function ArticleImage({
     : 'aspect-[16/9]';
 
   let rawSrc = typeof src === 'string' ? src.trim() : '';
-  let activeCaption = caption;
+  let activeCaption = typeof caption === 'string' ? caption.trim() : '';
 
-  // Clean trailing URL-encoded or raw titles like %20%22Caption%22 or %20"Caption"
+  // Never display alt text as a visible caption
+  if (activeCaption && alt && activeCaption.toLowerCase() === String(alt).trim().toLowerCase()) {
+    activeCaption = '';
+  }
+
+  // Clean trailing URL-encoded or raw titles like %20%22Caption%22 or %20"Caption" without leaking them as captions
   const spaceTitleMatch = rawSrc.match(/^([^\s"']+)\s+["']([^"']*)["']$/);
   if (spaceTitleMatch) {
     rawSrc = spaceTitleMatch[1];
-    if (!activeCaption) activeCaption = spaceTitleMatch[2];
   }
 
   const encodedTitleMatch = rawSrc.match(/^(.*?)(?:%20|\s+)(?:%22|")?(.*?)(?:%22|")?$/i);
   if (encodedTitleMatch && encodedTitleMatch[2]) {
     rawSrc = encodedTitleMatch[1];
-    if (!activeCaption) {
-      try {
-        activeCaption = decodeURIComponent(encodedTitleMatch[2]);
-      } catch {
-        activeCaption = encodedTitleMatch[2];
-      }
-    }
   }
 
   rawSrc = rawSrc.replace(/%22/g, '').replace(/["']/g, '').trim();
@@ -154,22 +151,24 @@ export default function ArticleImage({
   return (
     <figure className={`group ${layoutClass} ${className}`}>
       {/* 
-        Container with explicit aspect ratio to ensure ZERO Cumulative Layout Shift (CLS)
-        during image loading and decoding
+        Natural aspect ratio container so full infographics and photos render completely
+        without top/bottom or edge cropping
       */}
-      <div className={`relative w-full ${aspectClass} overflow-hidden rounded-2xl md:rounded-3xl border border-brand-navy/10 bg-slate-100 shadow-md transition-all duration-300 group-hover:shadow-lg`}>
+      <div className="relative w-full overflow-hidden rounded-2xl md:rounded-3xl border border-brand-navy/10 bg-white shadow-md transition-all duration-300 group-hover:shadow-lg">
         <Image
           src={finalSrc}
           alt={cleanAlt}
-          fill
+          width={width || 1600}
+          height={height || 900}
           unoptimized={isUnoptimized}
           priority={priority}
           sizes={sizes}
           quality={92}
-          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.01]"
+          style={{ width: '100%', height: 'auto' }}
+          className="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.01]"
         />
         {/* Subtle Luxury Gradient Overlay for depth */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
       </div>
 
       {/* Semantic Captions, Photographer Credits & Verified Source */}

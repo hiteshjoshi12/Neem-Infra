@@ -597,7 +597,7 @@ export function MarkdownRenderer({ content = '' }) {
       src = src.replace(/%22/g, '').replace(/["']/g, '').trim();
 
       let alt = rawAltSection;
-      let caption = inlineTitle;
+      let caption = '';
       let credit = '';
       let source = '';
       let align = 'center';
@@ -618,7 +618,10 @@ export function MarkdownRenderer({ content = '' }) {
         });
       } else {
         alt = rawAltSection || 'Saudagar luxury real estate Gurugram';
-        if (!caption) caption = alt;
+      }
+
+      if (!caption && inlineTitle && inlineTitle.trim().toLowerCase() !== alt.trim().toLowerCase()) {
+        caption = inlineTitle.trim();
       }
 
       elements.push(
@@ -676,12 +679,17 @@ export function MarkdownRenderer({ content = '' }) {
 
         src = src.replace(/%22/g, '').replace(/["']/g, '').trim();
 
+        const cleanInlineCaption =
+          inlineTitle && inlineTitle.trim().toLowerCase() !== rawAltSection.trim().toLowerCase()
+            ? inlineTitle.trim()
+            : null;
+
         elements.push(
           <ArticleImage
             key={`img-inline-${elements.length}`}
             src={src}
             alt={rawAltSection || 'Saudagar luxury real estate'}
-            caption={inlineTitle || rawAltSection}
+            caption={cleanInlineCaption}
             sizes="(max-width: 768px) 100vw, 850px"
           />
         );

@@ -109,7 +109,6 @@ export default function ImageInsertModal({
         if (!altText.trim()) {
           const autoAlt = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
           setAltText(autoAlt);
-          if (!caption.trim()) setCaption(autoAlt);
         }
         setUploadProgress(100);
       } else {
@@ -344,7 +343,7 @@ export default function ImageInsertModal({
               <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
               <div>
                 <span className="font-semibold text-white">Layout Presentation:</span>
-                <span className="ml-1.5 text-slate-400">Full Width Centered (Auto-responsive 16:9)</span>
+                <span className="ml-1.5 text-slate-400">Full Width Centered (Uncropped Natural Aspect Ratio)</span>
               </div>
             </div>
             <span className="text-[10px] text-brand-gold font-mono uppercase tracking-wider bg-brand-gold/10 px-2.5 py-1 rounded-full border border-brand-gold/20">
